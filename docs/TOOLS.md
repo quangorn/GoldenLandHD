@@ -20,6 +20,7 @@
 | `tools/measure/snap_greenshot.ps1` | снимок через Greenshot (резервный путь) | png |
 | `tools/measure/flask_bbox.ps1` | положение красной колбы на снимке (сравнение раскладки) | — |
 | `tools/measure/png_diff.ps1` | пиксельное сравнение двух снимков в области HUD | — |
+| `tools/measure/windows_list.ps1` | окна процесса игры: класс, заголовок, прямоугольник | — |
 | `tools/measure/kill_game.ps1` | закрыть игру | — |
 
 ## Внешние зависимости
