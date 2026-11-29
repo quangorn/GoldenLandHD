@@ -17,3 +17,4 @@
 - Восстановлены патчи и knowledge из сессий opencode (папка проекта была
   удалена); `scripts.update.4.pak` опознан как вывод `Z2FontScaler.exe`.
 - Установка сверена: канon = `client.dll` `3a6ecd9f…`, чекер rc 0.
+- `data/scripts.pak` возвращён к оригиналу (`scripts.pak.bak`), дрейф снят.

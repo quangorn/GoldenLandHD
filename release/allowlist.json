@@ -12,9 +12,7 @@
   "saves/*",
   "*.log"
  ],
- "known_drift": {
-  "data/scripts.pak": "пересобран 2026-11-13 с неэффективной правкой gpanel_new.scr (+255 OBJECT_TOP); канон — оригинал из бэкапа (docs/STATE.md)"
- },
+ "known_drift": {},
  "missing_allowed": [],
  "extra_allowed": [
   "saves/*",

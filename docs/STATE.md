@@ -25,7 +25,7 @@
 | `client.dll` | оригинал (2004) | `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16` |
 | `client.dll` | **патченный канон** (16:9 + HUD-ряд + LEA rect) | `3a6ecd9f890892c50903421c9838e06adc85910425089c3d520a30b8481c3768` |
 | `data/scripts.pak.bak` | оригинал | `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` |
-| `data/scripts.pak` | пересобран 13.11 (drift) | `1830f877ca5fb33a061927e52ac2e5c48aa7198b8007e5dc3503104db16ea309` |
+| `data/scripts.pak` | оригинал (восстановлен 29.11) | `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` |
 | `data/scripts.update.4.pak` | вывод `Z2FontScaler` (Scale=50) | `ed50d4eef55b8db252c7a72b4837ff0fc73b70f26c50683bcc90957377a1bc3f` |
 
 ## Текущие рабочие режимы
@@ -44,9 +44,9 @@
 | `client.dll` | три якорных патча (`docs/PATCHES.md`) | `PATCHED` |
 | `GoldenLand.ini` | `r_resolution 1920`, `gv_skip_logo 1` | `MUTABLE` |
 | `DDrawCompat-GoldenLand.ini` | `DisplayAspectRatio=app`, `DisplayResolution=3840x2160`, borderless | `MUTABLE` |
-| `data/scripts.pak` | пересобран с `gpanel_new.scr` +255 (неэффективный опыт) | `KNOWN_DRIFT`, канон — `.bak` |
+| `data/scripts.pak` | восстановлен к оригиналу 29.11 (правка `gpanel_new.scr` +255 снята) | `OK` |
 | `data/scripts.update.4.pak` | вывод `Z2FontScaler.exe`, `//Scale=50` | `EXTRA_ALLOWED` |
-| `client.dll.bak`, `GoldenLand.ini.bak`, `data/scripts.pak.bak` | бэкапы | `EXTRA_ALLOWED` |
+| `client.dll.bak`, `GoldenLand.ini.bak`, `data/scripts.pak.bak` | бэкапы (`scripts.pak.bak` избыточен: `scripts.pak` уже оригинал, crc32 `c449c736`) | `EXTRA_ALLOWED` |
 | `DDrawCompat_backup/`, `dxwrapper_backup/` | откат экспериментов с обёртками | `EXTRA_ALLOWED` |
 | `0x60` | PNG-снимок 2194×1234, попал в папку по ошибке | `EXTRA_ALLOWED` |
 | `saves/slot0.sav` | сейв пользователя (178 903) | `EXTRA_ALLOWED` |
@@ -58,10 +58,8 @@
 
 1. Подпись имени цели («Гог укроп…», y≈657 при 1080) осталась в середине
    кадра: рисуется текстовым слоем UI, не blit'ом полосы (`docs/PATCHES.md`).
-2. `data/scripts.pak` нужно вернуть к оригиналу (правка `gpanel_new.scr` +255
-   не влияет на картинку) — ждёт решения пользователя.
-3. Шрифты: `Z2FontScaler` даёт `scripts.update.4.pak` с половинными размерами;
+2. Шрифты: `Z2FontScaler` даёт `scripts.update.4.pak` с половинными размерами;
    при 1920×1080 (×2 к 4K) это компенсирует даунскейл — оценить на глаз.
-4. HD-ассеты (скины интерфейса 1024×768 → 2048×1536, курсоры `.ani`,
+3. HD-ассеты (скины интерфейса 1024×768 → 2048×1536, курсоры `.ani`,
    текстуры тайлов) не начаты: чёрные «дыры» в меню и правой части нижней
    панели — это неперекрытые области скинов.
