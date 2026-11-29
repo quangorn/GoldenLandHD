@@ -1,0 +1,67 @@
+# STATE.md — состояние проекта и установки
+
+Истина на 2026-11-29. Секции — текущее состояние, не хроника (хроника —
+`docs/archive/SESSION_LOG.md`).
+
+## Игра и установка
+
+- «Златогорье 2» / Golden Land, движок AGE (Burut CT). Сборка на диске —
+  **ReBuild by Foxx 17.01.26**: NoCD-патченный `GoldenLand.exe`, DDrawCompat
+  v0.7.0 как `ddraw.dll`, `Z2FontScaler.exe`, `GoldenLand_Info.txt`.
+- Установка: путь задаётся в `config.toml` (`game.install_dir`), здесь и далее
+  обозначается `<install>`.
+- Бэкап чистого набора: `original.7z`, **48 файлов, 1 216 485 764 байт**
+  (манифест: `release/manifest.json`, size+crc32).
+- Код: `GoldenLand.exe` (372 736) — загрузчик, `client.dll` (1 331 200,
+  20.04.2004) — движок, `server.dll`, `dare.dll` (звук), `ddraw.dll` — прокси.
+- Данные: `data/*.pak` (levels 402 МБ, persons 327 МБ, sounds 284 МБ,
+  wear 73 МБ, engineres 49 МБ, magic 40 МБ, music 22 МБ, items 4 МБ,
+  scripts 3 МБ, sdb 0.5 МБ + `*.update.3.pak`).
+
+## Эталоны SHA-256
+
+| файл | состояние | sha256 |
+|---|---|---|
+| `client.dll` | оригинал (2004) | `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16` |
+| `client.dll` | **патченный канон** (16:9 + HUD-ряд + LEA rect) | `3a6ecd9f890892c50903421c9838e06adc85910425089c3d520a30b8481c3768` |
+| `data/scripts.pak.bak` | оригинал | `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` |
+| `data/scripts.pak` | пересобран 13.11 (drift) | `1830f877ca5fb33a061927e52ac2e5c48aa7198b8007e5dc3503104db16ea309` |
+| `data/scripts.update.4.pak` | вывод `Z2FontScaler` (Scale=50) | `ed50d4eef55b8db252c7a72b4837ff0fc73b70f26c50683bcc90957377a1bc3f` |
+
+## Текущие рабочие режимы
+
+- **1920×1080 (канон)**: поверхность 1920×1080 при `r_resolution 1920` и
+  патче 9/16; DDrawCompat кладёт её на 3840×2160 целочисленным ×2, без полос
+  и без искажения. HUD-ряд (колбы/полосы/золото/опыт) впритык к нижней панели.
+- 2560×1440 — тоже работает (×1.5 к 4K), проверено до патча ряда.
+- 1280×720 — 16:9 без полос, но HUD-ряд не рисуется (масштаб UI `h/768` < 1).
+- 3200×2400 и 3840×2160 — падение на старте в `client.dll`.
+
+## Дрейф установки (что отличается от чистого набора)
+
+| путь | что | класс |
+|---|---|---|
+| `client.dll` | три якорных патча (`docs/PATCHES.md`) | `PATCHED` |
+| `GoldenLand.ini` | `r_resolution 1920`, `gv_skip_logo 1` | `MUTABLE` |
+| `DDrawCompat-GoldenLand.ini` | `DisplayAspectRatio=app`, `DisplayResolution=3840x2160`, borderless | `MUTABLE` |
+| `data/scripts.pak` | пересобран с `gpanel_new.scr` +255 (неэффективный опыт) | `KNOWN_DRIFT`, канон — `.bak` |
+| `data/scripts.update.4.pak` | вывод `Z2FontScaler.exe`, `//Scale=50` | `EXTRA_ALLOWED` |
+| `client.dll.bak`, `GoldenLand.ini.bak`, `data/scripts.pak.bak` | бэкапы | `EXTRA_ALLOWED` |
+| `DDrawCompat_backup/`, `dxwrapper_backup/` | откат экспериментов с обёртками | `EXTRA_ALLOWED` |
+| `0x60` | PNG-снимок 2194×1234, попал в папку по ошибке | `EXTRA_ALLOWED` |
+| `saves/slot0.sav` | сейв пользователя (178 903) | `EXTRA_ALLOWED` |
+| `*.log` | логи DDrawCompat | `EXTRA_ALLOWED` |
+
+`python3 tools/check_state.py` → rc 0 при этом состоянии.
+
+## Открытые вопросы
+
+1. Подпись имени цели («Гог укроп…», y≈657 при 1080) осталась в середине
+   кадра: рисуется текстовым слоем UI, не blit'ом полосы (`docs/PATCHES.md`).
+2. `data/scripts.pak` нужно вернуть к оригиналу (правка `gpanel_new.scr` +255
+   не влияет на картинку) — ждёт решения пользователя.
+3. Шрифты: `Z2FontScaler` даёт `scripts.update.4.pak` с половинными размерами;
+   при 1920×1080 (×2 к 4K) это компенсирует даунскейл — оценить на глаз.
+4. HD-ассеты (скины интерфейса 1024×768 → 2048×1536, курсоры `.ani`,
+   текстуры тайлов) не начаты: чёрные «дыры» в меню и правой части нижней
+   панели — это неперекрытые области скинов.

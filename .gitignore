@@ -1,0 +1,39 @@
+# config.toml — приватный (личные пути), в git не входит
+config.toml
+
+# артефакты Python
+__pycache__/
+*.pyc
+
+# рабочие директории, кэши, бэкапы, личные артефакты
+build/
+cache/
+scratch/
+backup/
+backup_orig/
+vendor/
+*.log
+*.tmp
+
+# игровые бинары и ассеты никогда не коммитятся
+*.exe
+*.dll
+*.asi
+*.pyd
+*.pak
+*.sav
+*.savc
+*.scr
+*.bmp
+*.ttf
+*.ani
+
+# снимки экрана — рабочий материал, не часть репозитория
+shots/
+
+# исключения: наши патч-исходники (текстовые .scr-правки) коммитятся
+!patches/pak/**/*.scr
+
+# IDE
+**/.idea/
+**/.vscode/

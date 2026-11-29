@@ -1,0 +1,32 @@
+# Example config: copy to config.toml and set every path to your own.
+# All paths use forward slashes; drive letters keep their colon.
+# config.toml is private (personal paths) and is not committed.
+
+[game]
+# Your Golden Land install (the game the checker reads; the installer writes
+# only on an explicit --install).
+install_dir      = "C:/path/to/Golden Land/1GL"
+# Your own archive of the untouched install (the restore source).
+pristine_archive = "C:/path/to/archives/goldenland-original.7z"
+
+[assets]
+# Optional: every upscale (UI skins, cursors, HD tiles). The project keeps
+# no copies of game-derived assets.
+# hd_pack = "C:/path/to/archives/goldenland-hd.7z"
+
+[tools]
+# Pak manager shipped with the game (data/BurutPak.exe). Used to rebuild
+# data/*.pak when a script edit cannot go into a scripts.update.N.pak.
+burutpak = "C:/path/to/Golden Land/1GL/data/BurutPak.exe"
+
+[scratch]
+# Writable scratch: extraction temp dirs, checker reports, test trees.
+dir = "C:/path/to/scratch"
+
+[cache]
+# Writable cache: archive indexes, unpacked .pak trees, build artifacts.
+dir = "C:/path/to/cache"
+
+[check]
+# Glob patterns the checker skips.
+exclude = []

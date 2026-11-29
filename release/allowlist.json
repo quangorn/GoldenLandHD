@@ -1,0 +1,31 @@
+{
+ "note": "Классы файлов, которые отличаются от чистого набора. Модель — docs/VERIFY.md.",
+ "patched": {
+  "client.dll": {
+   "sha256": "3a6ecd9f890892c50903421c9838e06adc85910425089c3d520a30b8481c3768",
+   "note": "16:9 ratio + HUD row y +312 + LEA rect; release/patches/*.json"
+  }
+ },
+ "mutable": [
+  "GoldenLand.ini",
+  "DDrawCompat-GoldenLand.ini",
+  "saves/*",
+  "*.log"
+ ],
+ "known_drift": {
+  "data/scripts.pak": "пересобран 2026-11-13 с неэффективной правкой gpanel_new.scr (+255 OBJECT_TOP); канон — оригинал из бэкапа (docs/STATE.md)"
+ },
+ "missing_allowed": [],
+ "extra_allowed": [
+  "saves/*",
+  "client.dll.bak",
+  "GoldenLand.ini.bak",
+  "data/scripts.pak.bak",
+  "data/scripts.update.4.pak",
+  "0x60",
+  "DDrawCompat_backup/**",
+  "dxwrapper_backup/**",
+  "bugreport/**",
+  "*.log"
+ ]
+}

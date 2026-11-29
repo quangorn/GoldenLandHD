@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "title": "Golden Land (Златогорье 2) — pristine install",
+ "version": "1GL / ReBuild by Foxx 17.01.26",
+ "source": "original.7z",
+ "files_count": 48,
+ "total_size": 1216485764,
+ "files": {
+  "DDrawCompat-GoldenLand.ini": {
+   "size": 2245,
+   "crc32": "549b830d"
+  },
+  "GoldenLand.exe": {
+   "size": 372736,
+   "crc32": "c9f09fab"
+  },
+  "GoldenLand.ini": {
+   "size": 2469,
+   "crc32": "cbd7a384"
+  },
+  "GoldenLand_Info.txt": {
+   "size": 1743,
+   "crc32": "fe08d9fb"
+  },
+  "Z2FontScaler.exe": {
+   "size": 35328,
+   "crc32": "bb78be14"
+  },
+  "client.dll": {
+   "size": 1331200,
+   "crc32": "db0725ed"
+  },
+  "dare.dll": {
+   "size": 208896,
+   "crc32": "b059024d"
+  },
+  "data/BurutPak.exe": {
+   "size": 52224,
+   "crc32": "8296f639"
+  },
+  "data/Cursors/another_location.ani": {
+   "size": 45076,
+   "crc32": "fe7f8be5"
+  },
+  "data/Cursors/attack.ani": {
+   "size": 45076,
+   "crc32": "dcdda215"
+  },
+  "data/Cursors/cantcast.ani": {
+   "size": 98296,
+   "crc32": "5927cc61"
+  },
+  "data/Cursors/cantopen.ani": {
+   "size": 3338,
+   "crc32": "4737c87c"
+  },
+  "data/Cursors/canttake.ani": {
+   "size": 3338,
+   "crc32": "09bcb03c"
+  },
+  "data/Cursors/cast.ani": {
+   "size": 42826,
+   "crc32": "1964dd39"
+  },
+  "data/Cursors/distance_attack.ani": {
+   "size": 101570,
+   "crc32": "9ecb82f3"
+  },
+  "data/Cursors/down.ani": {
+   "size": 65556,
+   "crc32": "02ab4b52"
+  },
+  "data/Cursors/ldown.ani": {
+   "size": 65556,
+   "crc32": "b630597f"
+  },
+  "data/Cursors/left.ani": {
+   "size": 65556,
+   "crc32": "bb618e41"
+  },
+  "data/Cursors/lup.ani": {
+   "size": 65556,
+   "crc32": "8ca38a74"
+  },
+  "data/Cursors/normal.ani": {
+   "size": 2314,
+   "crc32": "54422941"
+  },
+  "data/Cursors/noway.ani": {
+   "size": 2314,
+   "crc32": "765f061a"
+  },
+  "data/Cursors/npc_turn.ani": {
+   "size": 45076,
+   "crc32": "3b3cc19b"
+  },
+  "data/Cursors/open.ani": {
+   "size": 101570,
+   "crc32": "cea1b551"
+  },
+  "data/Cursors/rdown.ani": {
+   "size": 65556,
+   "crc32": "86f4834c"
+  },
+  "data/Cursors/right.ani": {
+   "size": 65556,
+   "crc32": "e6a5d6b5"
+  },
+  "data/Cursors/rup.ani": {
+   "size": 65556,
+   "crc32": "3192cbdf"
+  },
+  "data/Cursors/save.ani": {
+   "size": 42826,
+   "crc32": "71e83159"
+  },
+  "data/Cursors/take.ani": {
+   "size": 13624,
+   "crc32": "d5f44253"
+  },
+  "data/Cursors/talk.ani": {
+   "size": 2314,
+   "crc32": "54422941"
+  },
+  "data/Cursors/up.ani": {
+   "size": 65556,
+   "crc32": "e2aeeed3"
+  },
+  "data/engineres.pak": {
+   "size": 49247901,
+   "crc32": "40951a72"
+  },
+  "data/engineres.update.3.pak": {
+   "size": 2498181,
+   "crc32": "0d19b4fa"
+  },
+  "data/items.pak": {
+   "size": 4044708,
+   "crc32": "c5f04723"
+  },
+  "data/items.update.3.pak": {
+   "size": 1978,
+   "crc32": "08f09db7"
+  },
+  "data/levels.pak": {
+   "size": 402004345,
+   "crc32": "ee917921"
+  },
+  "data/levels.update.3.pak": {
+   "size": 2305,
+   "crc32": "abceb599"
+  },
+  "data/magic.pak": {
+   "size": 39700439,
+   "crc32": "7a06da22"
+  },
+  "data/music.pak": {
+   "size": 22206000,
+   "crc32": "4a01ad57"
+  },
+  "data/persons.pak": {
+   "size": 327370036,
+   "crc32": "2c3e3c19"
+  },
+  "data/scripts.pak": {
+   "size": 3000694,
+   "crc32": "c449c736"
+  },
+  "data/scripts.update.3.pak": {
+   "size": 1358131,
+   "crc32": "e2f3f8f0"
+  },
+  "data/sdb.pak": {
+   "size": 542847,
+   "crc32": "87131c32"
+  },
+  "data/sdb.update.3.pak": {
+   "size": 473504,
+   "crc32": "f700a755"
+  },
+  "data/sounds.pak": {
+   "size": 284164587,
+   "crc32": "9114b38b"
+  },
+  "data/sounds.update.3.pak": {
+   "size": 5128,
+   "crc32": "58bee969"
+  },
+  "data/wear.pak": {
+   "size": 72613381,
+   "crc32": "18b020aa"
+  },
+  "ddraw.dll": {
+   "size": 3580928,
+   "crc32": "690c5e3d"
+  },
+  "server.dll": {
+   "size": 589824,
+   "crc32": "5b42f025"
+  }
+ }
+}
