@@ -1,0 +1,10 @@
+{
+ "name": "panel_free_shiftY",
+ "title": "Нижняя панель не зависит от shiftY (основа единой ручки сдвига HUD)",
+ "applies_to": "client.dll",
+ "order": 4,
+ "why": "Панель рисуется как y = devH - skinH + shiftY (FUN_1204d160, 0x1204d399..0x1204d3a5). Слагаемое shiftY убрано (ADD EDX,EBX -> NOP), поэтому shiftY больше не двигает панель и может служить единой ручкой для остальных элементов HUD. При shiftY=0 раскладка не меняется (проверено пиксельным сравнением: 0,70%, уровень анимации).",
+ "sites": [
+  {"offset": 316325, "va": "0x1204d3a5", "old": "03d3", "new": "9090", "note": "ADD EDX,EBX -> NOP NOP: y панели = devH - skinH без shiftY"}
+ ]
+}
