@@ -18,6 +18,8 @@
 | `tools/measure/window_info.ps1` | метрики окна: rect/client, рабочий стол, стиль | — |
 | `tools/measure/input.ps1` | ввод: скан-коды клавиш, движение и клики мышью | — |
 | `tools/measure/snap_greenshot.ps1` | снимок через Greenshot (резервный путь) | png |
+| `tools/measure/flask_bbox.ps1` | положение красной колбы на снимке (сравнение раскладки) | — |
+| `tools/measure/png_diff.ps1` | пиксельное сравнение двух снимков в области HUD | — |
 | `tools/measure/kill_game.ps1` | закрыть игру | — |
 
 ## Внешние зависимости
