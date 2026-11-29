@@ -57,13 +57,22 @@ python3 tools/pak/pak.py cat <install>/data/scripts.update.4.pak 'scripts\fonts.
 
 ```
 powershell -NoProfile -File tools/measure/run_game.ps1 -GameDir "<install>"
-# Frida attach (REA MCP): start_frida_session {mode:"attach", pid, device_id:"local"}
-#                         load_frida_script {source_kind:"file", path:"tools/frida/gl_load.js"}
-powershell -NoProfile -File tools/measure/snap_greenshot.ps1 -OutFile "shots/x.png"
+#   -> pid, окно выровнено до 3840x2160 (без этого низ кадра за экраном)
+
+# Frida attach (REA MCP):
+#   start_frida_session {mode:"attach", pid, device_id:"local"}
+#   load_frida_script {source_kind:"file", path:"tools/frida/gl_load.js"}
+#   -> {w:1920, h:1080, load:0}
+
+powershell -NoProfile -File tools/measure/snap_screen.ps1 -OutFile "shots/x.png"
+powershell -NoProfile -File tools/measure/input.ps1 -Scan 01        # ESC (меню)
+powershell -NoProfile -File tools/measure/input.ps1 -Click 1500,1250
+powershell -NoProfile -File tools/measure/window_info.ps1
 powershell -NoProfile -File tools/measure/kill_game.ps1
 ```
 
-Снимок — только Greenshot по PrintScreen (см. `docs/PITFALLS.md`).
+Клавиши работают только скан-кодами (`-Scan <hex>`); клики мышью до движка не
+доходят (`docs/PITFALLS.md`).
 
 ## 6. Сверка кадра
 

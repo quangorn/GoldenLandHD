@@ -11,8 +11,12 @@
 | `tools/exe/patch.py` | якорные патчи `client.dll`: status/check/apply/revert | только с `--install` |
 | `tools/pak/pak.py` | list/extract/cat/verify/build паков | по `build`/`extract` |
 | `tools/frida/gl_load.js` | `game_load 0` изнутри процесса | память процесса |
-| `tools/measure/run_game.ps1` | старт игры, pid/hwnd | — |
-| `tools/measure/snap_greenshot.ps1` | снимок через Greenshot | png |
+| `tools/measure/run_game.ps1` | старт игры, pid/hwnd, выравнивание окна до полного экрана | — |
+| `tools/measure/force_window.ps1` | держит окно `GX-Class` в 3840×2160 (окно borderless меньше кадра) | окно |
+| `tools/measure/snap_screen.ps1` | DPI-aware снимок окна (полный кадр) | png |
+| `tools/measure/window_info.ps1` | метрики окна: rect/client, рабочий стол, стиль | — |
+| `tools/measure/input.ps1` | ввод: скан-коды клавиш, движение и клики мышью | — |
+| `tools/measure/snap_greenshot.ps1` | снимок через Greenshot (резервный путь) | png |
 | `tools/measure/kill_game.ps1` | закрыть игру | — |
 
 ## Внешние зависимости
