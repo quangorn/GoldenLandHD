@@ -23,7 +23,7 @@
 | файл | состояние | sha256 |
 |---|---|---|
 | `client.dll` | оригинал (2004) | `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16` |
-| `client.dll` | **патченный канон** (16:9 + HUD-ряд `devH−768` + LEA rect + панель без shiftY + кнопки/индикатор боя панели и ряд иконок состояний `devH−768`) | `c35275035d4f893ac9622a5ac1804267377d5a0a193151e6a4409fe1b1be5128` |
+| `client.dll` | **патченный канон** (16:9 + HUD-ряд `devH−768` + LEA rect + панель без shiftY + кнопки/индикатор боя панели и ряд иконок состояний `devH−768`) | `6982cc00f1b57f7a54cc804f03d5a21c436c8cb677e6099e3d438af2b0a19b33` |
 | `data/scripts.pak.bak` | оригинал | `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` |
 | `data/scripts.pak` | оригинал (восстановлен 29.11) | `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` |
 | `data/scripts.update.4.pak` | вывод `Z2FontScaler` (Scale=50) | `ed50d4eef55b8db252c7a72b4837ff0fc73b70f26c50683bcc90957377a1bc3f` |

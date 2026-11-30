@@ -2,7 +2,7 @@
  "note": "Классы файлов, которые отличаются от чистого набора. Модель — docs/VERIFY.md.",
  "patched": {
   "client.dll": {
-   "sha256": "c35275035d4f893ac9622a5ac1804267377d5a0a193151e6a4409fe1b1be5128",
+   "sha256": "6982cc00f1b57f7a54cc804f03d5a21c436c8cb677e6099e3d438af2b0a19b33",
    "note": "16:9 ratio + HUD row devH-768 (row_dynamic) + LEA rect + panel buttons/indicator + hero-state icons row devH-768 (panel_buttons_shiftY); release/patches/*.json"
   }
  },

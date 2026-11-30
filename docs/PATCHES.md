@@ -6,7 +6,7 @@
 запись только с `--install`). Порядок применения — поле `order`.
 
 Полный откат: `python3 tools/exe/patch.py --revert-all --install` (игра
-закрыта) → sha `fbf213b4…`; полное применение → sha `c3527503…`.
+закрыта) → sha `fbf213b4…`; полное применение → sha `6982cc00…`.
 
 `row_dynamic` (order 3) замещает `row_y_1080` (поле `supersedes`): `--status`
 показывает старый патч как `SUPERSEDED`, `--check` его пропускает. Патчи
