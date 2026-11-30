@@ -32,7 +32,7 @@
     var vtable = executor.readPointer();
     var method = vtable.add(0x10).readPointer();
 
-    var call = new NativeFunction(method, "int", ["pointer", "pointer", "int"]);
+    var call = new NativeFunction(method, "int", ["pointer", "pointer", "int"], "thiscall");
     out.load = call(executor, Memory.allocUtf8String("game_load 0"), 1);
     send(out);
   } catch (e) {

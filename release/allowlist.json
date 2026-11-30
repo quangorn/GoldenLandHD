@@ -2,8 +2,8 @@
  "note": "Классы файлов, которые отличаются от чистого набора. Модель — docs/VERIFY.md.",
  "patched": {
   "client.dll": {
-   "sha256": "9774db0d06e4f0d864cea62204215ce707a8a1d88a00a681584877266949b9a1",
-   "note": "16:9 ratio + HUD row y +312 + LEA rect; release/patches/*.json"
+   "sha256": "9538820489cb019c97bccf706bcadded70d15d86c8cdd3992ef81ed257557540",
+   "note": "16:9 ratio + HUD row offset devH-768 (row_dynamic) + LEA rect; release/patches/*.json"
   }
  },
  "mutable": [

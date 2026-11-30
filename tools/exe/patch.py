@@ -69,15 +69,29 @@ def patch_state(blob, patch):
     return STATE_UNKNOWN
 
 
+def effective_state(blob, patch, by_name):
+    """APPLIED, или SUPERSEDED — если применён патч, который его замещает."""
+    state = patch_state(blob, patch)
+    if state == STATE_APPLIED:
+        return state
+    for other in by_name.values():
+        if other["name"] == patch["name"]:
+            continue
+        if patch["name"] in other.get("supersedes", ()) and \
+                patch_state(blob, other) == STATE_APPLIED:
+            return "SUPERSEDED"
+    return state
+
+
 def read_target(args):
     path = args.file or paths.install_dir() + "/client.dll"
     return paths.norm(path), Path(path).read_bytes()
 
 
-def cmd_status(blob, patches, verbose):
+def cmd_status(blob, patches, verbose, by_name):
     for patch in patches:
-        state = patch_state(blob, patch)
-        print("%-12s %-9s %s" % (patch["name"], state, patch["title"]))
+        state = effective_state(blob, patch, by_name)
+        print("%-12s %-11s %s" % (patch["name"], state, patch["title"]))
         if verbose or state == STATE_UNKNOWN:
             for site in patch["sites"]:
                 st, cur = site_state(blob, site)
@@ -96,7 +110,7 @@ def apply_or_revert(blob, patches, direction, install, target):
     problems = []
     for patch in patches:
         for site in patch["sites"]:
-            st, cur = site_state(blob, site)
+            st, cur = site_state(bytes(data), site)
             want_from = site["old"] if direction == "apply" else site["new"]
             want_to = site["new"] if direction == "apply" else site["old"]
             if st == (STATE_APPLIED if direction == "apply" else STATE_REVERTED):
@@ -149,7 +163,8 @@ def main(argv=None):
     target, blob = read_target(args)
 
     if args.check:
-        bad = [p["name"] for p in patches if patch_state(blob, p) != STATE_APPLIED]
+        bad = [p["name"] for p in patches
+               if effective_state(blob, p, by_name) not in (STATE_APPLIED, "SUPERSEDED")]
         print("%s: %s" % (target, "все патчи на месте" if not bad else
                           "не применены: " + ", ".join(bad)))
         return 0 if not bad else 1
@@ -171,7 +186,7 @@ def main(argv=None):
             if problems:
                 return 1
         if args.revert:
-            selected = [by_name[n] for n in args.revert]
+            selected = list(reversed([by_name[n] for n in args.revert]))
             print("revert: %s" % target)
             blob, problems = apply_or_revert(blob, selected, "revert", args.install, target)
             if problems:
@@ -180,7 +195,7 @@ def main(argv=None):
         return 0
 
     print("client.dll: %s\n" % target)
-    cmd_status(blob, patches, args.verbose)
+    cmd_status(blob, patches, args.verbose, by_name)
     return 0
 
 

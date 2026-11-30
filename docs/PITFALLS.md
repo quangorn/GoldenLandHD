@@ -138,6 +138,16 @@ cvar; в рантайме значение читается, но не пере�
 находит его в этом окружении.
 **Обход.** `EnumWindows` + `GetClassName` (см. `snap_greenshot.ps1`).
 
+## Frida: вызов метода через NativeFunction — только `thiscall`
+
+**Симптом.** `game_load 0` через исполнитель команд возвращает
+`Error: system error`, процесс жив.
+**Причина.** Метод — `__thiscall` (`ret 0x8`): стек чистит вызываемый. Frida по
+умолчанию считает ABI `cdecl` и после возврата ещё раз правит `ESP` — стек
+портится, вызов падает.
+**Обход.** Явно указать ABI: `new NativeFunction(ptr, "int", ["pointer",
+"pointer", "int"], "thiscall")` (`tools/frida/gl_load.js`).
+
 ## Frida в REA: нет `toNumber`, нет `Process.resume`
 
 **Симптом.** Скрипты падают на `ptr.toNumber()`, spawn-сессия остаётся

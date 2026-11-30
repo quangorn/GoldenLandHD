@@ -17,6 +17,7 @@
 | `tools/frida/gl_load.js` | `game_load 0` изнутри процесса | память процесса |
 | `tools/frida/gl_input.js` | виртуальное устройство ввода: хук `IDirectInputDevice::GetDeviceState`, инжект кликов через блок в памяти | память процесса |
 | `tools/measure/run_game.ps1` | старт игры, pid/hwnd, выравнивание окна до полного экрана | — |
+| `tools/measure/shoot.py` | один прогон целиком: старт, окно, `game_load 0` (Frida), снимки в заданные секунды, закрытие в любом случае | png |
 | `tools/measure/force_window.ps1` | держит окно `GX-Class` в 3840×2160 (окно borderless меньше кадра) | окно |
 | `tools/measure/snap_screen.ps1` | DPI-aware снимок окна (полный кадр) | png |
 | `tools/measure/window_info.ps1` | метрики окна: rect/client, рабочий стол, стиль | — |

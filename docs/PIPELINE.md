@@ -55,6 +55,17 @@ python3 tools/pak/pak.py cat <install>/data/scripts.update.4.pak 'scripts\fonts.
 
 ## 5. Прогон игры и снимок
 
+Один прогон целиком (старт → окно → `game_load 0` → снимки → закрытие; игра
+гарантированно закрывается, даже при ошибке):
+
+```
+python3 tools/measure/shoot.py --shots 5,15 --out-dir shots --prefix test
+python3 tools/measure/shoot.py --game-dir <копия игры> --shots 5   # эксперимент на копии
+#   -> started pid=…, surface: 1920x1080 load=0, saved …png, game closed
+```
+
+По шагам (если нужен ручной контроль):
+
 ```
 powershell -NoProfile -File tools/measure/run_game.ps1 -GameDir "<install>"
 #   -> pid, окно выровнено до 3840x2160 (без этого низ кадра за экраном)
@@ -62,7 +73,7 @@ powershell -NoProfile -File tools/measure/run_game.ps1 -GameDir "<install>"
 # Frida attach (REA MCP):
 #   start_frida_session {mode:"attach", pid, device_id:"local"}
 #   load_frida_script {source_kind:"file", path:"tools/frida/gl_load.js"}
-#   -> {w:1920, h:1080, load:0}
+#   -> {w:1920, h:1080, load:0}   (вызов идёт с ABI thiscall, иначе «system error»)
 
 powershell -NoProfile -File tools/measure/snap_screen.ps1 -OutFile "shots/x.png"
 powershell -NoProfile -File tools/measure/input.ps1 -Scan 01        # ESC (меню)
