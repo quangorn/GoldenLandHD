@@ -10,6 +10,7 @@
 #   python3 tools/measure/shoot.py --game-dir "D:/tmp/cygwin/opencode/gl_scratch/gl4k" \
 #       --shots 4,10 --out-dir scratch/shots
 #   python3 tools/measure/shoot.py --no-load --shots 3
+#   python3 tools/measure/shoot.py --slot 1 --shots 20   # другой сейв
 #
 # Зависимости: frida (python), ранее проверенный контур
 # tools/measure/force_window.ps1, tools/measure/snap_screen.ps1,
@@ -114,7 +115,8 @@ def main():
     ap.add_argument("--out-dir", default=str(ROOT / "scratch" / "shots"), help="куда писать PNG")
     ap.add_argument("--prefix", default="run", help="префикс имён снимков")
     ap.add_argument("--startup", type=float, default=11.0, help="сколько ждать окно до attach")
-    ap.add_argument("--no-load", action="store_true", help="не загружать сейв slot0")
+    ap.add_argument("--no-load", action="store_true", help="не загружать сейв")
+    ap.add_argument("--slot", type=int, default=0, help="номер сейва для game_load (по умолчанию 0)")
     ap.add_argument("--load-retries", type=int, default=4, help="попыток game_load 0 при ошибке")
     ap.add_argument("--no-force", action="store_true", help="не выравнивать окно до полного экрана")
     ap.add_argument("--keep", action="store_true", help="не закрывать игру в конце (для отладки)")
@@ -150,6 +152,8 @@ def main():
 
         if not args.no_load:
             js = LOAD_JS.read_text(encoding="utf-8")
+            if args.slot:
+                js = js.replace("game_load 0", f"game_load {args.slot}")
             session = frida.attach(proc.pid)
 
             loaded = {}
