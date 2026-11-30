@@ -13,6 +13,9 @@ pristine_archive = "C:/path/to/archives/goldenland-original.7z"
 # Optional: every upscale (UI skins, cursors, HD tiles). The project keeps
 # no copies of game-derived assets.
 # hd_pack = "C:/path/to/archives/goldenland-hd.7z"
+# Optional: flat folder of AI-upscaled level backgrounds named <level>.jpg
+# (l1_1.jpg, l10_2.jpg, ...). tools/csx/layer_inject.py reads it by default.
+# levels_hd = "C:/path/to/levels2x"
 
 [tools]
 # Pak manager shipped with the game (data/BurutPak.exe). Used to rebuild

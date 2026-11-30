@@ -12,6 +12,7 @@
 | движок: разрешение, девайс, загрузка сейва, консоль | `docs/OBSERVATIONS_ENGINE.md` |
 | UI: раскладка HUD, скины, скрипты, масштаб | `docs/OBSERVATIONS_UI.md` |
 | формат `.pak`, приоритет update-паков, `fonts.scr` | `docs/OBSERVATIONS_PAK.md` |
+| спрайты `.csx`, картинки в паках, чем распаковать | `docs/OBSERVATIONS_SPRITES.md` |
 | грабли (симптом → причина → обход) | `docs/PITFALLS.md` |
 | опровергнутые утверждения | `docs/CONTRADICTIONS.md` |
 | внешние источники (форматы, обёртки) | `docs/REFERENCE.md` |
@@ -23,7 +24,7 @@
 `AGENTS.md` → `README.md` → `docs/STATE.md` → `docs/VERIFY.md` →
 `docs/PATCHES.md` → `docs/PIPELINE.md` → `docs/TOOLS.md` →
 `docs/OBSERVATIONS_ENGINE.md` → `docs/OBSERVATIONS_UI.md` →
-`docs/OBSERVATIONS_PAK.md` → `docs/PITFALLS.md` → `docs/CONTRADICTIONS.md` →
+`docs/OBSERVATIONS_PAK.md` → `docs/OBSERVATIONS_SPRITES.md` → `docs/PITFALLS.md` → `docs/CONTRADICTIONS.md` →
 `docs/REFERENCE.md` → `docs/archive/**`.
 
 ## Где искать X
@@ -35,5 +36,6 @@
 | почему 16:9 получилось и что сломалось | `docs/OBSERVATIONS_ENGINE.md` |
 | почему колбы уезжают и как это починили | `docs/OBSERVATIONS_UI.md` |
 | как менять игровые скрипты без пересборки `scripts.pak` | `docs/OBSERVATIONS_PAK.md` |
+| как вытащить спрайты и картинки из паков | `docs/OBSERVATIONS_SPRITES.md`, `tools/csx/csx.py` |
 | как снять кадр из DirectDraw-игры | `docs/PITFALLS.md`, `tools/measure/snap_greenshot.ps1` |
 | как загрузить сейв без мыши | `docs/OBSERVATIONS_ENGINE.md`, `tools/frida/gl_load.js` |

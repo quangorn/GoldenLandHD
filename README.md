@@ -44,6 +44,7 @@ python3 tools/exe/patch.py --status    # какие патчи стоят в cli
 | `tools/check_state.py` | read-only проверка установки |
 | `tools/exe/patch.py` | применение/откат патчей (запись только с `--install`) |
 | `tools/pak/pak.py` | чтение и сборка `data/*.pak` без BurutPak |
+| `tools/csx/csx.py` | спрайты `.csx` из паков → PNG (`info/png/dump/check`) |
 | `tools/frida/gl_load.js` | загрузка сейва изнутри процесса |
 | `tools/measure/*.ps1` | запуск игры, снимок через Greenshot, закрытие |
 | `docs/` | состояние, проверка, патчи, наблюдения, грабли (см. `docs/INDEX.md`) |

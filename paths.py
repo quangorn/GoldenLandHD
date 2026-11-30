@@ -7,8 +7,9 @@ as single argv elements to subprocess (list form), never as shell strings.
 Keys: game.install_dir (the game the checker reads and the installer writes
 to only on an explicit --install), game.pristine_archive (your own archive of
 the untouched install, the restore source), assets.hd_pack (optional, every
-upscale), scratch.dir, cache.dir, tools.burutpak (optional pak manager),
-check.exclude (optional glob list).
+upscale), assets.levels_hd (optional, flat folder of upscaled `<level>.jpg`
+level backgrounds), scratch.dir, cache.dir, tools.burutpak (optional pak
+manager), check.exclude (optional glob list).
 
 Nothing here writes to the game. Tools that install take an explicit flag and
 go through tools/install/ or tools/exe/patch.py --install.
@@ -35,6 +36,7 @@ REQUIRED_KEYS = {
 # tools.burutpak is the pak manager used to rebuild data/*.pak.
 OPTIONAL_KEYS = {
     "assets.hd_pack": ["assets", "hd_pack"],
+    "assets.levels_hd": ["assets", "levels_hd"],
     "check.exclude": ["check", "exclude"],
     "tools.burutpak": ["tools", "burutpak"],
 }
@@ -202,6 +204,10 @@ def validate_required():
     if pack and not Path(pack).is_file():
         problems.append("assets.hd_pack does not exist: %s" % norm(pack))
 
+    levels = _get(data, "assets.levels_hd")
+    if levels and not Path(levels).is_dir():
+        problems.append("assets.levels_hd does not exist: %s" % norm(levels))
+
     burut = _get(data, "tools.burutpak")
     if burut and not Path(burut).is_file():
         problems.append("tools.burutpak does not exist: %s" % norm(burut))
@@ -230,6 +236,17 @@ def hd_pack():
     """Archive of every upscaled asset (textures, cursors, HD tiles). The
     project stores no upscales: this archive is the only place they live."""
     return norm(load()["assets"]["hd_pack"])
+
+
+def levels_hd():
+    """Flat folder of AI-upscaled level backgrounds, `<level>.jpg`
+    (l1_1.jpg, l10_2.jpg, ...). Optional; tools/csx/layer_inject.py reads it
+    by default when no folder is given."""
+    raw = _get(load(), "assets.levels_hd")
+    if not raw:
+        raise KeyError("config is missing assets.levels_hd "
+                       "(path to the folder with <level>.jpg backgrounds)")
+    return norm(raw)
 
 
 def burutpak():

@@ -4,9 +4,24 @@
 
 ## Форматы файлов серии «Златогорье»
 
-- **https://github.com/AlexKimov/goldenland-file-formats** — инструменты для
+- **DarkContact/GoldenLandEditor** — редактор уровней «Златогорье 2 / Холодные
+  небеса» (C++, SDL3/ImGui, 2025–2026, сборки в Releases):
+  `https://github.com/DarkContact/GoldenLandEditor`.
+  **Это тот самый «репозиторий с распаковщиком ресурсов»**: парсеры
+  `src/parsers/` — `CSX_Parser.cpp` (спрайты), `PAD_Parser.cpp` (анимации
+  персонажей), `MDF_Parser.cpp`, `LVL_Parser.cpp`, `SEF_Parser.cpp`,
+  `SDB_Parser.cpp`, `CS_Parser.cpp`; просмотрщики в `src/windows/`.
+  Сверено с `tools/csx/csx.py`: структура `.csx` (colorCount, палитра, w/h,
+  построчные смещения, RLE `0x6B/0x69/0x6A/0x6C`) совпадает; `0x69` —
+  прозрачный пиксель (подтверждено `bar_ap.csx`: 22k «дырок», ключ не
+  используется).
+- **CTPAX-X / GoldenLand (Златогорье 2) tools v1.1** — `.PAK unpacker` и
+  `.CSX to .TGA converter` с исходниками на C (2014):
+  `https://www.ctpax-x.org/index.php?goto=files&down=136` (и зеркало `show=136`).
+- **AlexKimov/goldenland-file-formats** — инструменты для
   форматов игр серии Златогорье (C++, MIT-подобная практика, июль 2026).
-  Что есть в репозитории:
+  **Златогорье 1 (Heath)**, не наша сборка: `.nrm`, `.idt/.itd`, `.map`; `.pak`
+  и `.csx` там нет. Что есть:
   - спецификации для 010 Editor: `formats/010editor/IDT.bt`, `MAP.bt`, `NRM.bt`;
   - плагин GIMP `plugins/gimp/itd.py` — импорт изображений `.itd`;
   - плагины Tiled (`plugins/Tiled/extensions/*.mjs`) — карты, тайлсеты, bmp;
@@ -20,6 +35,11 @@
 
 Пригодится: `.idt/.itd` и `.nrm` — форматы соседней игры той же серии, могут
 встретиться в `engineres.pak`; плагин Tiled — для карт `levels.pak`.
+
+Важно: репозиторий про **Златогорье 1** (Heath) — архивы `.nrm`, предметы
+`.idt/.itd`, карты `.map`. Нашей сборки он не покрывает: `.pak` у нас свой
+(`tools/pak/pak.py`), спрайтов `.csx` там нет вообще
+(`docs/OBSERVATIONS_SPRITES.md`).
 
 ## Обёртки DirectDraw
 

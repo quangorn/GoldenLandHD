@@ -10,6 +10,21 @@
   DDrawCompat 4K borderless. Попытка dxwrapper откачена (ломает клики мыши).
 - Контекст восстановлен из сессий opencode — `HANDOFF_2026-11-13.md`.
 
+## 2026-11-30 — спрайты и картинки в паках
+
+- Разобран `.csx`: палитра COLORREF + построчный RLE (`0x6C/0x6A/0x6B/0x69`);
+  `tools/csx/csx.py` (info/png/dump/check), все 19 694 файла декодируются.
+- Найден референс: `DarkContact/GoldenLandEditor` — парсеры `.csx/.pad/.mdf/.lvl`
+  (C++); `0x69` = прозрачный пиксель (у нас изначально было «повтор» — исправлено).
+- Опись графики по пакам — `docs/OBSERVATIONS_SPRITES.md`; `.bmp`/`.jpg` в
+  паках обычные, `.itm/.mdf/.pad/.seq/.f2d` — не разобраны.
+- Внешний `AlexKimov/goldenland-file-formats` — только Златогорье 1
+  (`.nrm/.itd`), `.csx` не покрывает (`docs/REFERENCE.md`).
+- 2x-апскейл спрайтов (C+OpenMP `csx2x`, ffmpeg-lanczos) поставлен во все паки
+  и откачен: артефакты в игре. Итог — `docs/PITFALLS.md`.
+- Фоны уровней: `layer.jpg`, libjpeg в `client.dll`, Photoshop, IJG ≈94–95;
+  подмена 2x-апскейлом рисуется криво → нужен патч exe (отложено).
+
 ## 2026-11-29 — каркас проекта
 
 - Создан репозиторий: манифест из `original.7z` (48 файлов), чекер, якорные

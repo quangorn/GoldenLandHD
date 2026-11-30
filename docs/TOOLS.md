@@ -10,6 +10,10 @@
 | `tools/base/make_manifest.py` | манифест size+crc32 из архива (`7z l -slt`) | `release/manifest.json` |
 | `tools/exe/patch.py` | якорные патчи `client.dll`: status/check/apply/revert | только с `--install` |
 | `tools/pak/pak.py` | list/extract/cat/verify/build паков | по `build`/`extract` |
+| `tools/csx/csx.py` | спрайты `.csx`: info/png/dump (PNG) /check | по `png`/`dump` |
+| `tools/csx/dump_png.py` | выгрузка `.csx` в PNG (levels → папки уровней) | по `dump` |
+| `tools/csx/layer_inject.py` | подмена `layer.jpg` в `levels.pak` (`assets.levels_hd`) | по сборке |
+| `tools/csx/jpeg_quality.py` | замер JPEG: размер/PSNR/SSIM/эквивалент IJG | нет |
 | `tools/frida/gl_load.js` | `game_load 0` изнутри процесса | память процесса |
 | `tools/frida/gl_input.js` | виртуальное устройство ввода: хук `IDirectInputDevice::GetDeviceState`, инжект кликов через блок в памяти | память процесса |
 | `tools/measure/run_game.ps1` | старт игры, pid/hwnd, выравнивание окна до полного экрана | — |
